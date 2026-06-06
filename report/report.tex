@@ -1,0 +1,469 @@
+%!TEX program = xelatex
+\documentclass[12pt,a4paper]{ctexart}
+
+% === Packages ===
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    language=Python,
+    basicstyle=\footnotesize\ttfamily,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{gray!5},
+    frame=single,
+    breaklines=true,
+    breakatwhitespace=false,
+    tabsize=4,
+    showstringspaces=false,
+    captionpos=b,
+    columns=flexible,
+}
+
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=14.5pt}
+
+% === Header / Footer ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{中山大学《光信息专业实验(I)》课程报告}
+\fancyhead[R]{共焦测量实验}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% === Title page info ===
+\newcommand{\studentname}{王志超}
+\newcommand{\studentid}{23343062}
+\newcommand{\partnername}{阚佑民}
+\newcommand{\partnerid}{23307029}
+\newcommand{\groupnum}{B1}
+\newcommand{\expdate}{2026年6月2日}
+\newcommand{\exptime}{上午[ ] 下午[✔] 晚上[ ]}
+\newcommand{\roomtemp}{27.5 $^\circ$C}
+\newcommand{\humidity}{75\%}
+\newcommand{\instructor}{陈科}
+
+\begin{document}
+
+% ============================================================
+% Cover page
+% ============================================================
+\begin{titlepage}
+\vspace*{2cm}
+\begin{center}
+{\LARGE \textbf{《光信息专业实验（I）》课程 实验报告}}
+
+\vspace{2.5cm}
+
+\begin{tabular}{rl}
+学院： & 物理学院 \\
+专业： &光电信息科学与工程 \\
+实验人姓名、学号： &王志超\ 23343062 \\
+组号： &B1 \\
+参加人姓名、学号： &阚佑民\ 23307029 \\
+日期： & 2026年6月2日\ 星期二\ 下午 \\
+室温： & 27.5 $^\circ$C \\
+相对湿度： & 75\% \\
+年级： &2023 \\
+指导教师： &陈科 \\
+\end{tabular}
+
+\vspace{2cm}
+
+{\LARGE \textbf{1.2 共焦测量实验}}
+\end{center}
+\end{titlepage}
+
+% ============================================================
+% 1. 实验目的
+% ============================================================
+\section{实验目的}
+\begin{enumerate}
+    \item 了解共焦成像原理及其测量特点。
+    \item 掌握共焦光学层析方法以及层析图象重建的方法。
+    \item 了解激光共焦测量的应用场合。
+\end{enumerate}
+
+% ============================================================
+% 2. 实验原理
+% ============================================================
+\section{简述实验原理}
+
+\subsection{激光共焦测量的原理}
+
+共焦成像分为反射式及透射式两种，本实验使用的是反射式共焦成像，实验原理见图\ref{fig:schematic}。点光源置于准直物镜焦点上，发出的光经过准直物镜后准直为平行光，被半反射镜反射后，由共焦透镜汇聚照射在试样上。若试样放置于共焦透镜的焦面上，则此时入射光反射后经共焦透镜恢复成平行光源路返回，汇聚在成像透镜的焦点上形成二次成像，这就是共焦成像。
+
+共焦成像利用放置在光源后的照明针孔和放置在检测器前的探测针孔实现点照明和点探测，来自光源的光通过照明针孔发射出的光聚焦在样品焦平面的某个点上，该点所发射的荧光成像在探测针孔上，该点以外的任何发射光均被探测针孔阻挡。照明针孔与探测针孔对被照射点或被探测点来说是共轭的，因此被探测点即共焦点，被探测点所在的平面即共焦平面。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/原理图.png}
+\caption{反射式共焦成像原理图}
+\label{fig:schematic}
+\end{figure}
+
+计算机以像点的方式将被探测点显示在计算机屏幕上，为了产生一幅完整的图像，由光路中的扫描系统在样品焦平面上扫描，从而产生一幅完整的共焦图像。只要载物台沿着Z轴上下移动，将样品新的一个层面移动到共焦平面上，样品的新层面又成像在显示器上，随着Z轴的不断移动，就可得到样品不同层面连续的光切图像。
+
+共焦成像在测量上的特点：
+\begin{enumerate}
+    \item[a、] 共焦测量具有很高的轴向分辨率，只有当被测物体处于透镜焦平面时，其反射像才能被有效地记录下来。
+    \item[b、] 对被测物体的不同层次进行扫描可以得到不同层次的像，利用不同层次的像就可以重构出物体的三维图像。
+    \item[c、] 当输入的光源是激光光源时，因为其单色性好，所以图像会具有较高的衬度。
+\end{enumerate}
+
+\subsection{由共焦测量获取三维形貌的原理}
+
+设样品在光束照射下的复振幅为 $u(x_0, y_0)$，共焦透镜和成像透镜的光瞳分别为 $P_1(\xi_1, \eta_1)$ 和 $P_2(\xi_2, \eta_2)$，于是透过共焦透镜的复振幅为：
+\begin{equation}
+U_1(x_1, y_1) = h_1(x_0, y_0) U(x_0 - x_1, y_0 - y_1)
+\end{equation}
+$(x_1, y_1)$ 是共焦透镜后某一垂直于光轴的平面的坐标系，$h_1(x_1, y_1)$ 是共焦透镜振幅的点扩散函数。
+\begin{equation}
+h_1 = \iint_{-\infty}^{\infty} P_1(\xi_1, \eta_1) \exp\left[\frac{jk}{d}(\xi_1 x_0 + \eta_1 y_0)\right] d\xi_1 d\eta_1
+\end{equation}
+
+设 $M$ 为透镜的放大率。则成像透镜的后焦平面上的光振幅分布为：
+\begin{equation}
+U_2(x, y) = \iint_{-\infty}^{\infty} P_1(x_1, y_1) h_2\left(\frac{x}{M} - x_0, \frac{y}{M} - y_0\right) dx_0 dy_0
+\end{equation}
+
+若是用的光阑孔径趋向无穷小（即CCD的接收面积趋向一点）时，$x = y = 0$，则探测到的光强为：
+\begin{equation}
+I(x, y) = \left|\iint_{-\infty}^{\infty} h_1(x_0, y_0) \cdot u(x_0 - x_1, y_0 - y_1) * h_2(-x_0, -y_0) dx_0 dy_0\right|^2
+\end{equation}
+
+对偶点扩散函数，可以改写为：
+\begin{equation}
+I(x, y) = \left|h_1(x_0, y_0) h_2(x_0, y_0) * U(x_0, y_0)\right|^2
+\end{equation}
+
+% ============================================================
+% 3. 实验光路图
+% ============================================================
+\section{实验光路图}
+
+实验装置如图\ref{fig:setup}所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/实验装置图.png}
+\caption{共焦测量实验装置图}
+\label{fig:setup}
+\end{figure}
+
+% ============================================================
+% 4. 实验步骤
+% ============================================================
+\section{实验步骤}
+
+\subsection{共焦成像关系定标}
+\begin{enumerate}
+    \item 打开激光电源、计算机及共焦测量软件（开启自动测量光斑直径功能）。
+    \item 在平移台安装平面反射镜，并使其垂直光轴方向且位于共焦物镜的焦平面处，使反射光原路返回并成为平行光（用白纸在CMOS传感器一侧进行观察，沿光轴平移白纸，若不同位置处白纸上信号光的光斑大小基本一致，则认为已将反射镜调节至共焦物镜的焦平面处）。
+    \item 调节CMOS位置，使其探测平面恰好位于成像透镜的焦平面处，也即使平行光汇聚后光斑最小，此时共焦状态调节完毕。
+    \item 沿光轴前后移动平移台，测量光斑大小与纵向位移的变化关系，即共焦成像关系。
+\end{enumerate}
+
+\subsection{样品表面测量}
+\begin{enumerate}
+    \item 将反射镜替换为金属片，固定在底座上。
+    \item 沿光轴调节平移台位置，使其成像在定标线性区的中下部。
+    \item 沿垂直光轴的方向调整金属片的位置，测量样品水平方向的粗糙程度。
+\end{enumerate}
+
+% ============================================================
+% 5. 实验结果、处理与分析
+% ============================================================
+\section{实验结果（数据）、处理与分析}
+
+\subsection{利用平面反射镜获取光斑大小--离焦量的定标曲线}
+
+实验中首先调节镜面，使其反射后输出平行光，即用白纸在CMOS传感器一侧进行观察，沿光轴平移白纸，若不同位置处白纸上信号光的光斑大小基本一致，则认为已将反射镜调节至共焦物镜的焦平面处。
+
+接着，调节CMOS相机，使得光斑成像最小，并调整光衰减片使得光斑直径处于合适区间。在共焦位置附近，光斑最小，图像如图\ref{fig:min_spot}所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{../figures/最小光斑测量图片.png}
+\caption{共焦处最小光斑}
+\label{fig:min_spot}
+\end{figure}
+
+然后，以10 $\mu$m为步长，逐渐改变反射镜沿光轴的纵向位移，测得数据如表\ref{tab:calib}所示。
+
+\begin{table}[H]
+\centering
+\caption{不同z坐标（离焦距离）下所测量得到的光斑大小}
+\label{tab:calib}
+\begin{tabular}{cccc|cccc}
+\toprule
+\multicolumn{4}{c|}{离焦量 $z$/$\mu$m} & \multicolumn{4}{c}{光斑直径 $D$/pixels} \\
+\midrule
+-170 & -160 & -150 & -140 & 241.3 & 235.1 & 227.8 & 222.5 \\
+-130 & -120 & -110 & -100 & 213.4 & 205.3 & 193.6 & 181.6 \\
+-90  & -80  & -70  & -60  & 174.8 & 163.7 & 152.1 & 141.5 \\
+-50  & -40  & -30  & -20  & 127.2 & 115.2 & 99.8  & 81.0  \\
+-10  & 0    & 10   & 20   & 60.9  & 44.7  & 49.9  & 80.8  \\
+30   & 40   & 50   & 60   & 112.0 & 147.8 & 182.7 & 212.0 \\
+70   & 80   & 90   & 100  & 250.5 & 284.9 & 321.1 & 356.8 \\
+110  & 120  & 130  &      & 398.9 & 436.2 & 474.9 &       \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+将实验测量的结果绘制成曲线，如图\ref{fig:calib_curve}所示。可见，标定曲线以共焦点为中心大致呈``V''型对称分布，在共焦点处（$z = 0$），光斑直径约为44.7 pixels。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../analysis/fig1_calibration_curve.pdf}
+\caption{光斑直径随离焦量变化的关系图（标定曲线）}
+\label{fig:calib_curve}
+\end{figure}
+
+\subsubsection*{定标结果分析}
+
+根据数据中的提示，取$z < 0$且$D$在100左右的区域（即$z = -120$至$z = -30\ \mu$m区间）进行线性拟合。该区间数据点如表\ref{tab:fit_data}所示。
+
+\begin{table}[H]
+\centering
+\caption{线性拟合区间数据（$z = -120$至$-30\ \mu$m）}
+\label{tab:fit_data}
+\begin{tabular}{c|cccccccccc}
+\toprule
+$z$/$\mu$m  & -120 & -110 & -100 & -90 & -80 & -70 & -60 & -50 & -40 & -30 \\
+\midrule
+$D$/pixels & 205.3 & 193.6 & 181.6 & 174.8 & 163.7 & 152.1 & 141.5 & 127.2 & 115.2 & 99.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+线性拟合结果如图\ref{fig:calib_fit}所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../analysis/fig2_calibration_fit.pdf}
+\caption{标定曲线线性区域拟合（$z = -120$至$-30\ \mu$m）}
+\label{fig:calib_fit}
+\end{figure}
+
+拟合得到的关系式为：
+\begin{equation}
+D = -1.1405 \cdot z + 69.9436
+\label{eq:fit}
+\end{equation}
+其拟合决定系数 $R^2 = 0.9947$，拟合效果极佳。对上式取差分并整理可得：
+\begin{equation}
+\Delta z = -0.8768 \cdot \Delta D
+\label{eq:dz}
+\end{equation}
+
+此式表明，光斑直径每变化1 pixel，对应的离焦量变化约0.88 $\mu$m。利用此关系即可将样品表面不同位置的光斑直径变化转换为离焦量（即表面相对高度）的变化，从而实现对样品表面粗糙程度的定量测量。
+
+另外，在光斑扩大过程中，可以观察到光斑形状始终呈现较对称的多重干涉圆环形，如图\ref{fig:large_spot}所示。并且可能是由于更微观量级上的平面镜粗糙度、桌面振动、仪器振动等，干涉光斑边缘一直存在不稳定的毛刺。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{../figures/标定大光斑测量图片.png}
+\caption{离焦时的大光斑}
+\label{fig:large_spot}
+\end{figure}
+
+\subsection{金属反射片1和金属反射片2的局部形貌测量}
+
+在该部分实验中，将反射镜替换为金属片样品，测量其表面纹理（粗糙程度）。两块金属片样品（从视觉上，一片较为粗糙、一片较为光滑）在不同横向位置$x$处测得的光斑直径$D$如表\ref{tab:rough}和表\ref{tab:smooth}所示，并利用定标关系式\eqref{eq:dz}换算得到离焦量$z$。
+
+\begin{table}[H]
+\centering
+\caption{不同$x$坐标下粗糙金属反射片的光斑大小及换算得到的离焦量}
+\label{tab:rough}
+\begin{tabular}{c|c|c||c|c|c}
+\toprule
+$x$/mm & $D$/pixels & $z$/$\mu$m & $x$/mm & $D$/pixels & $z$/$\mu$m \\
+\midrule
+18.765 & 103.7 & -29.60 & 18.865 & 97.6  & -24.25 \\
+18.775 & 107.0 & -32.49 & 18.875 & 85.7  & -13.82 \\
+18.785 & 96.8  & -23.55 & 18.885 & 86.4  & -14.43 \\
+18.795 & 93.0  & -20.22 & 18.895 & 95.7  & -22.58 \\
+18.805 & 92.6  & -19.86 & 18.905 & 81.4  & -10.05 \\
+18.815 & 89.4  & -17.06 & 18.915 & 95.4  & -22.32 \\
+18.825 & 103.5 & -29.42 & 18.925 & 95.6  & -22.50 \\
+18.835 & 96.2  & -23.02 & 18.935 & 93.4  & -20.57 \\
+18.845 & 89.1  & -16.80 & 18.945 & 87.8  & -15.66 \\
+18.855 & 100.0 & -26.35 & 18.955 & 100.8 & -27.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{不同$x$坐标下光滑金属反射片的光斑大小及换算得到的离焦量}
+\label{tab:smooth}
+\begin{tabular}{c|c|c||c|c|c}
+\toprule
+$x$/mm & $D$/pixels & $z$/$\mu$m & $x$/mm & $D$/pixels & $z$/$\mu$m \\
+\midrule
+19.81 & 104.1 & -29.95 & 19.91 & 102.7 & -28.72 \\
+19.82 & 100.1 & -26.44 & 19.92 & 99.6  & -26.00 \\
+19.83 & 98.4  & -24.95 & 19.93 & 98.7  & -25.21 \\
+19.84 & 101.3 & -27.49 & 19.94 & 95.3  & -22.23 \\
+19.85 & 102.2 & -28.28 & 19.95 & 104.7 & -30.47 \\
+19.86 & 98.6  & -25.13 & 19.96 & 100.9 & -27.14 \\
+19.87 & 96.2  & -23.02 & 19.97 & 96.3  & -23.11 \\
+19.88 & 95.9  & -22.76 & 19.98 & 95.3  & -22.23 \\
+19.89 & 104.9 & -30.65 & 19.99 & 104.6 & -30.39 \\
+19.90 & 100.2 & -26.53 & 20.00 & 100.7 & -26.97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+为更直观地展示样品的表面起伏情况，将各测量点的离焦量减去其平均值作为相对高度，并绘制相对高度随横向位置的变化曲线，如图\ref{fig:rough_profile}和图\ref{fig:smooth_profile}所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../analysis/fig3_rough_profile.pdf}
+\caption{粗糙金属反射片的相对高度随$x$坐标的变化}
+\label{fig:rough_profile}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../analysis/fig4_smooth_profile.pdf}
+\caption{光滑金属反射片的相对高度随$x$坐标的变化}
+\label{fig:smooth_profile}
+\end{figure}
+
+为表征样品表面平整度，采用以下三个指标进行评价：
+\begin{enumerate}
+    \item[(1)] PV（Peak-to-Valley，最大峰谷值）：$\text{PV} = z_{\max} - z_{\min}$；
+    \item[(2)] Em（最大偏差值）：$\text{Em} = \max|z_i - \bar{z}|$；
+    \item[(3)] RMSD（均方根偏差）：$\text{RMSD} = \sqrt{\frac{\sum_{i=1}^{N} (z_i - \bar{z})^2}{N-1}}$。
+\end{enumerate}
+
+两块样品三个指标的计算结果如表\ref{tab:metrics}所示。
+
+\begin{table}[H]
+\centering
+\caption{金属反射片局部形貌表征量}
+\label{tab:metrics}
+\begin{tabular}{c|ccc}
+\toprule
+样品 & PV/$\mu$m & Em/$\mu$m & RMSD/$\mu$m \\
+\midrule
+粗糙样品 & 22.447 & 11.535 & 5.812 \\
+光滑样品 & 8.417  & 4.266  & 2.807 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{金属反射片局部形貌测量结果对比与分析}
+
+将两块样品的相对高度曲线绘制在同一张图上，如图\ref{fig:comparison}所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{../analysis/fig5_comparison.pdf}
+\caption{两块金属反射片相对高度对比}
+\label{fig:comparison}
+\end{figure}
+
+结果分析：
+\begin{enumerate}
+    \item[(1)] 由相对高度图可见，总体上，粗糙样品的变化幅度要比光滑样品更显著。粗糙样品的相对高度波动范围约为$[-12, 10]\ \mu$m，而光滑样品的波动范围约为$[-4, 4]\ \mu$m。
+    \item[(2)] 从三个平整度指标来看，粗糙样品的PV值（22.447 $\mu$m）约为光滑样品（8.417 $\mu$m）的2.7倍；粗糙样品的RMSD值（5.812 $\mu$m）约为光滑样品（2.807 $\mu$m）的2.1倍；粗糙样品的Em值（11.535 $\mu$m）约为光滑样品（4.266 $\mu$m）的2.7倍。这些均与``样品越粗糙，平整度参量越大''的原理相符。
+    \item[(3)] 两样品虽在视觉上差异较明显，但从三个量化指标来看，粗糙与光滑样品之间的差异程度并非十分巨大，说明划痕等表面特征对金属表面粗糙度的影响在微米尺度上是有限的。
+    \item[(4)] 实验误差来源可能包括：（a）共焦测量程序自动测量的光斑直径示数一直处于跳动状态，只能人为地选择出现频率较高的示数进行记录；（b）金属片样品摆放不一定严格垂直于光轴；（c）光斑在尺寸变大时会出现不规则的亮暗相间的干涉条纹而非呈现圆形边界，导致程序对光斑直径的测量不准确；（d）桌面和仪器的机械振动可能导致光斑边缘出现不稳定的干涉条纹和毛刺。
+\end{enumerate}
+
+实验过程中有一个发现值得一提：在离焦量较大时共聚焦成像的光斑变大，而光斑中的光强分布并不是均匀的，样品表面的纹理可以影响微观上的干涉情况，从而在光斑中呈现不同模式的光强分布。如图\ref{fig:texture_paper}和图\ref{fig:texture_metal}所示，前者是纸张样品的光斑图像，后者是金属片样品的光斑图像。可以看到，纸张样品的光斑中呈现均匀的粗糙散斑纹理，而金属片样品的光斑纹理分布则相对更随机。虽然这种纹理呈现的并不是实际的材料表面纹理，但也能部分反映出材料表面特征。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{../figures/白纸光斑纹理图.jpg}
+    \caption{纸张样品的大光斑图像}
+    \label{fig:texture_paper}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{../figures/金属片光斑纹理图.jpg}
+    \caption{金属片样品的大光斑图像}
+    \label{fig:texture_metal}
+\end{figure}
+
+% ============================================================
+% 6. 思考题
+% ============================================================
+\section{思考题}
+
+\subsection{说明实现共焦测量的关键技术。}
+
+（1）点光源和点探测器：在共焦测量系统中，需要使用与物点共轭的点光源（针孔）和点探测器来确保入射光聚焦于样品，且探测器仅接收焦平面反射光，从而提高测量系统的空间分辨率。
+
+（2）高质量光源：在共焦测量系统中，需使用较高质量的单色光源（如激光）以确保高的相干性，从而消除色差的影响。
+
+（3）高精度的扫描功能：在共焦测量系统中，不论是获得精准的标定曲线还是样品表面纹理，都需要使用高精度的压电陶瓷位移台，用于物镜或样品台的精密轴向、横向移动。
+
+\subsection{什么叫层析性？为什么共焦成像可以实现层析性？}
+
+层析性是指在成像过程中通过获取多个不同方向上的投影数据来重建目标对象内部结构的能力。在成像领域中，层析性通常用于描述从投影数据中恢复出三维结构的能力。
+
+共焦成像可以实现（垂直于光轴）平面纹理的探测，计算机以像点的方式将被探测点显示在计算机屏幕上，为了产生一幅完整的图像，由光路中的扫描系统在样品焦平面上扫描，从而产生一幅完整的共焦图像。只要载物台沿着Z轴上下移动，将样品新的一个层面移动到共焦平面上，样品的新层面又成像在显示器上，随着Z轴的不断移动，就可得到样品不同层面连续的光切图像。
+
+\subsection{共焦显微镜与传统显微镜在原理上有什么区别？}
+
+传统显微镜利用全场照明和直接成像的方式展示样品的二维图像，但由于该二维图像包含了焦平面和离焦平面的所有信号，因此难以从二维图像中直接获取深度信息。
+
+共焦显微镜使用点照明、点探测和空间滤波的方式，对样品特定平面的纹理进行扫描探测，而其他离焦平面的光被滤去阻挡。这种成像方式使得共焦显微镜能够获取样品的不同深度切面的光学图像，也即可以实现层析性。
+
+\subsection{若金属表面形貌的实验结果呈现出局部波动但整体向上变大或整体向下变小的趋势，则说明实验中哪个环节没有调节好？是否可以如何通过数据处理消除此影响？为什么？}
+
+出现整体向上或向下变化的趋势，说明金属片样品的摆放并未严格垂直于光轴，从而在沿$x$方向移动样品时，探测点在$z$轴上的位置发生显著的线性变化。
+
+可以通过数据处理消除此影响。具体做法为：对采集到的离焦量数据进行线性拟合，得到整体的线性趋势项，然后将该线性趋势从原始数据中扣除，即可得到去倾斜后的真实表面形貌信息。其原理是，样品摆放倾斜引入的线性项与真实的表面微观起伏是相互独立的，可以通过最小二乘线性拟合将其分离。
+
+% ============================================================
+% 7. 实验收获与建议
+% ============================================================
+\section{实验收获与建议}
+
+通过本次实验，对共焦成像以及共焦测量的原理及应用有了更深的理解。
+
+通过亲手搭建和调节反射式共焦成像光路，对共焦成像的``点照明—点探测''原理和``共轭聚焦''概念有了直观的体会。
+
+通过对光斑直径—离焦量标定曲线的测量和线性拟合，掌握了共焦测量的定标方法，理解了利用光斑大小变化反推表面高度变化的测量原理。
+
+通过对粗糙和光滑两样品的表面形貌测量及对比分析，了解了共焦测量技术在实际表面检测中的应用，掌握了PV、Em和RMSD等表面平整度评价指标的计算方法。
+
+在测量阶段，对于最后测量步长的选择上，我们采用了满足理论约束的步长，并未充分考虑实际实验中所需，这一点需要我们进一步加强。
+\newpage
+\section*{教师签名页}
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=0.8\textwidth]{../figures/教师签名页.jpg}
+    \end{center}
+\end{figure}
+% ============================================================
+% 附录: 数据分析与绘图脚本
+% ============================================================
+\appendix
+\section{附录：数据分析与绘图脚本}
+
+本附录附上实验数据处理与图形绘制的完整 Python 脚本。
+
+\lstinputlisting[caption={数据分析与绘图脚本}, label={lst:analysis}]{../analysis/analysis.py}
+
+\end{document}

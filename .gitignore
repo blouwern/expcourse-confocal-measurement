@@ -1,0 +1,5 @@
+.claude/
+examples/
+report/report.pdf
+report/report.syntex.gz
+*.log
